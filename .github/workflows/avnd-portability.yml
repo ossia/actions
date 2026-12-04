@@ -37,13 +37,13 @@
 # Inputs (all booleans, default true - opt-out semantics):
 #   linux_gcc       Ubuntu gcc-13 + gcc-14 with ASan/UBSan/_GLIBCXX_DEBUG
 #   linux_clang     Ubuntu clang-20 with libstdc++ + libc++, sanitizers
-#   macos           macos-15 (arm64) + macos-latest, AppleClang
+#   macos           xcode-27 (arm64) + macos-latest, AppleClang
 #   windows_msvc    windows-latest (x86_64) + windows-11-arm (arm64)
 #   windows_mingw   mingw-w64 cross from ubuntu-24.04
 #   freebsd         vmactions/freebsd-vm
 #   wasm            emscripten via mymindstorm/setup-emsdk
 #   android         android-actions/setup-android with NDK r26+
-#   ios             iOS cross-compile via Xcode on macos-15
+#   ios             iOS cross-compile via Xcode on xcode-27
 #   esp32           arduino-cli + esp32:esp32 core (TinyPICO/XIAO/M5StickC/...)
 #   rp2040          arduino-cli + rp2040:rp2040 (Earle Philhower) core
 #
@@ -71,7 +71,7 @@ on:
         type: boolean
         default: true
       macos:
-        description: 'Build on macOS (macos-15 arm64 + macos-latest)'
+        description: 'Build on macOS (xcode-27 arm64 + macos-latest)'
         required: false
         type: boolean
         default: true
@@ -240,7 +240,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15 }
+          - { os: xcode-27 }
           - { os: macos-latest }
     steps:
       - uses: maxim-lobanov/setup-xcode@v1
@@ -482,7 +482,7 @@ jobs:
   ios:
     name: "ios (cross-compile)"
     if: ${{ inputs.ios }}
-    runs-on: macos-15
+    runs-on: xcode-27
     steps:
       - uses: maxim-lobanov/setup-xcode@v1
         with:

@@ -206,49 +206,49 @@ jobs:
           # "<os-tag>/<arch-tag>".
           pd='[
             {"os":"ubuntu-24.04","os-tag":"linux","arch-tag":"x86_64"},
-            {"os":"macos-15","os-tag":"macos","arch-tag":"arm64"},
+            {"os":"xcode-27","os-tag":"macos","arch-tag":"arm64"},
             {"os":"windows-latest","os-tag":"windows","arch-tag":"x86_64"}
           ]'
           max='[
-            {"os":"macos-15","os-tag":"macos","arch-tag":"arm64"},
+            {"os":"xcode-27","os-tag":"macos","arch-tag":"arm64"},
             {"os":"windows-latest","os-tag":"windows","arch-tag":"x86_64"}
           ]'
           vst3='[
             {"os":"ubuntu-24.04","os-tag":"linux","arch-tag":"x86_64"},
-            {"os":"macos-15","os-tag":"macos","arch-tag":"arm64"},
+            {"os":"xcode-27","os-tag":"macos","arch-tag":"arm64"},
             {"os":"windows-latest","os-tag":"windows","arch-tag":"x86_64"}
           ]'
           clap='[
             {"os":"ubuntu-24.04","os-tag":"linux","arch-tag":"x86_64"},
-            {"os":"macos-15","os-tag":"macos","arch-tag":"arm64"},
+            {"os":"xcode-27","os-tag":"macos","arch-tag":"arm64"},
             {"os":"windows-latest","os-tag":"windows","arch-tag":"x86_64"}
           ]'
           vintage='[
-            {"os":"macos-15","os-tag":"macos","arch-tag":"arm64"},
+            {"os":"xcode-27","os-tag":"macos","arch-tag":"arm64"},
             {"os":"windows-latest","os-tag":"windows","arch-tag":"x86_64"}
           ]'
           touchdesigner='[
-            {"os":"macos-15","os-tag":"macos","arch-tag":"arm64"},
+            {"os":"xcode-27","os-tag":"macos","arch-tag":"arm64"},
             {"os":"windows-latest","os-tag":"windows","arch-tag":"x86_64"}
           ]'
           python='[
             {"os":"ubuntu-24.04","os-tag":"linux","arch-tag":"x86_64"},
-            {"os":"macos-15","os-tag":"macos","arch-tag":"arm64"},
+            {"os":"xcode-27","os-tag":"macos","arch-tag":"arm64"},
             {"os":"windows-latest","os-tag":"windows","arch-tag":"x86_64"}
           ]'
           godot='[
             {"os":"ubuntu-24.04","os-tag":"linux","arch-tag":"x86_64"},
-            {"os":"macos-15","os-tag":"macos","arch-tag":"arm64"},
+            {"os":"xcode-27","os-tag":"macos","arch-tag":"arm64"},
             {"os":"windows-latest","os-tag":"windows","arch-tag":"x86_64"}
           ]'
           standalone='[
             {"os":"ubuntu-24.04","os-tag":"linux","arch-tag":"x86_64"},
-            {"os":"macos-15","os-tag":"macos","arch-tag":"arm64"},
+            {"os":"xcode-27","os-tag":"macos","arch-tag":"arm64"},
             {"os":"windows-latest","os-tag":"windows","arch-tag":"x86_64"}
           ]'
           gstreamer='[
             {"os":"ubuntu-24.04","os-tag":"linux","arch-tag":"x86_64"},
-            {"os":"macos-15","os-tag":"macos","arch-tag":"arm64"}
+            {"os":"xcode-27","os-tag":"macos","arch-tag":"arm64"}
           ]'
           wasm='[
             {"os":"ubuntu-24.04","os-tag":"linux","arch-tag":"x86_64"}

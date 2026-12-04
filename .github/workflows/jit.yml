@@ -35,7 +35,7 @@ jobs:
           configs='[
             {"name":"Windows","triple":"windows/x86_64","os":"windows-latest"},
             {"name":"Ubuntu","triple":"linux/x86_64","os":"ubuntu-latest"},
-            {"name":"macOS","triple":"macos/arm64","os":"macos-15"}
+            {"name":"macOS","triple":"macos/arm64","os":"xcode-27"}
           ]'
           if [ -z "${TARGETS// }" ]; then
             matrix="$configs"
