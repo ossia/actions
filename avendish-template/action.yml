@@ -36,10 +36,10 @@ inputs:
     description: 'clang/lld version installed on Linux via apt.llvm.org'
     required: false
     default: '20'
-  xcode-version:
-    description: 'Xcode version selected on macOS'
+  use-runner-xcode:
+    description: 'Use the Xcode already selected by the macOS runner'
     required: false
-    default: '26'
+    default: 'false'
   windows-compiler:
     description: 'Windows compiler: clang-cl (default) or cl (plain MSVC)'
     required: false
@@ -98,11 +98,11 @@ runs:
       with:
         version: 'latest'
 
-    - name: Select Xcode (macOS)
-      if: runner.os == 'macOS'
+    - name: Select Xcode 26 (macOS)
+      if: runner.os == 'macOS' && inputs.use-runner-xcode != 'true'
       uses: maxim-lobanov/setup-xcode@v1
       with:
-        xcode-version: ${{ inputs.xcode-version }}
+        xcode-version: '26'
 
     - name: Set up MSVC (Windows)
       if: runner.os == 'Windows'
