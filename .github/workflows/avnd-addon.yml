@@ -50,6 +50,10 @@
 #   gstreamer      GStreamer plugin        linux/x86_64, macos/arm64
 #   wasm           WebAssembly (emscripten) linux/x86_64
 #
+# macos-deployment-target (string, default 13.3): minimum macOS version of the
+# macOS builds. Without it they would require the runner's macOS version.
+# 13.3 is the lowest where libc++ has std::to_chars(double), used by avendish.
+#
 # Secrets (all optional - signing / notarization is a no-op without them):
 #   MAC_CERT_B64            Base64-encoded P12 certificate
 #   MAC_CERT_PASSWORD       P12 password
@@ -126,6 +130,13 @@ on:
         required: false
         default: ''
         type: string
+      macos-deployment-target:
+        description: >-
+          Minimum macOS version of the macOS builds (CMAKE_OSX_DEPLOYMENT_TARGET).
+          13.3 is the lowest where std::to_chars(double) is available.
+        required: false
+        default: '13.3'
+        type: string
     secrets:
       MAC_CERT_B64:
         required: false
@@ -162,6 +173,9 @@ on:
 # the last -D for a given cache variable wins, so only that backend builds.
 
 env:
+  # CMake initializes CMAKE_OSX_DEPLOYMENT_TARGET from this, and clang uses it
+  # for code built outside CMake. Ignored on the non-Apple runners.
+  MACOSX_DEPLOYMENT_TARGET: ${{ inputs.macos-deployment-target }}
   # Disable every plugin backend; per-job configure re-enables just one.
   AVND_OFF: >-
     -DAVND_ENABLE_PD=OFF -DAVND_ENABLE_MAX=OFF -DAVND_ENABLE_VST3=OFF
