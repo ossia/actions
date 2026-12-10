@@ -56,7 +56,12 @@ runs:
         EXTRACT_IN="${{ inputs.extract-path }}"
         EXTRACT="${EXTRACT_IN//\\//}"
         mkdir -p "$EXTRACT"
-        unzip -qq "${{ steps.sdk-filename.outputs.filename }}"
+        # Windows runner images no longer all ship unzip; they ship 7-Zip.
+        if command -v unzip >/dev/null 2>&1; then
+          unzip -qq "${{ steps.sdk-filename.outputs.filename }}"
+        else
+          7z x -y -bso0 -bsp0 "${{ steps.sdk-filename.outputs.filename }}"
+        fi
 
         mv usr "$EXTRACT/"
 
