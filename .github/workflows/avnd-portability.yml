@@ -36,7 +36,7 @@
 #
 # Inputs (all booleans, default true - opt-out semantics):
 #   linux_gcc       Ubuntu gcc-13 + gcc-14 with ASan/UBSan/_GLIBCXX_DEBUG
-#   linux_clang     Ubuntu clang-20 with libstdc++ + libc++, sanitizers
+#   linux_clang     Ubuntu clang-23 with libstdc++ + libc++, sanitizers
 #   macos           xcode-27 (arm64) + macos-latest, AppleClang
 #   windows_msvc    windows-latest (x86_64) + windows-11-arm (arm64)
 #   windows_mingw   mingw-w64 cross from ubuntu-24.04
@@ -66,7 +66,7 @@ on:
         type: boolean
         default: true
       linux_clang:
-        description: 'Build on Ubuntu with clang-20 (libstdc++ + libc++, sanitizers)'
+        description: 'Build on Ubuntu with clang-23 (libstdc++ + libc++, sanitizers)'
         required: false
         type: boolean
         default: true
@@ -200,17 +200,19 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
-      - name: Install clang-20 via apt.llvm.org
+      - name: Install clang-23 via apt.llvm.org
         shell: bash
         run: |
           set -euo pipefail
           sudo apt -y update
-          sudo apt install -yqq wget gnupg cmake ninja-build
-          wget -qO /tmp/llvm.sh https://apt.llvm.org/llvm.sh
-          chmod +x /tmp/llvm.sh
-          sudo /tmp/llvm.sh 20
+          sudo apt install -yqq wget gnupg cmake ninja-build lsb-release software-properties-common
+          if ! command -v clang++-23 >/dev/null; then
+            wget -qO /tmp/llvm.sh https://apt.llvm.org/llvm.sh
+            chmod +x /tmp/llvm.sh
+            sudo /tmp/llvm.sh 23
+          fi
           if [[ "${{ matrix.stdlib }}" == "libc++" ]]; then
-            sudo apt install -yqq libc++-20-dev libc++abi-20-dev
+            sudo apt install -yqq libc++-23-dev libc++abi-23-dev
           fi
       - name: Set up Boost
         shell: bash
@@ -224,7 +226,7 @@ jobs:
           set -euo pipefail
           cmake -S . -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Debug \
-            -DCMAKE_CXX_COMPILER=clang++-20 \
+            -DCMAKE_CXX_COMPILER=clang++-23 \
             -DBOOST_ROOT="$PWD/boost" ${AVND_OFF} \
             -DBoost_NO_BOOST_CMAKE=ON \
             -DCMAKE_POLICY_DEFAULT_CMP0167=OLD \
