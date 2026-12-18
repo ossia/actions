@@ -85,6 +85,14 @@ inputs:
     description: 'Branch of score repository to use'
     required: false
     default: 'master'
+  bundle-gstreamer:
+    description: 'Ship a GStreamer runtime in the package (tools/fetch-gstreamer.sh), used instead of the one installed on the computer: true or false'
+    required: false
+    default: 'false'
+  gstreamer-linux-tarball:
+    description: 'With bundle-gstreamer on Linux: URL or path of a cerbero runtime tarball to use instead of the one fetch-gstreamer.sh pins (GStreamer publishes no Linux binaries)'
+    required: false
+    default: ''
   macos-certificate-base64:
     description: 'Base64-encoded P12 certificate for macOS code signing (optional)'
     required: false
@@ -127,6 +135,7 @@ runs:
           tools/create-app-windows.sh
           tools/create-app-wasm.sh
           tools/fetch-sdk.sh
+          tools/fetch-gstreamer.sh
           tools/launcher/launcher.cpp
         sparse-checkout-cone-mode: false
 
@@ -165,7 +174,7 @@ runs:
       run: |
         # prebuilt CI images already carry these, and the job user has no sudo
         missing=0
-        for t in 7z curl wget file desktop-file-install zsync; do
+        for t in 7z curl wget file desktop-file-install zsync patchelf; do
           command -v "$t" >/dev/null || missing=1
         done
         if [ "$missing" = 0 ]; then echo "packaging tools already present"; exit 0; fi
@@ -177,7 +186,8 @@ runs:
           wget \
           file \
           desktop-file-utils \
-          zsync
+          zsync \
+          patchelf
 
     - name: Install dependencies (macOS)
       if: runner.os == 'macOS'
@@ -299,6 +309,24 @@ runs:
           echo "PLATFORM_ARGS=" >> $GITHUB_ENV
         fi
 
+    - name: Fetch GStreamer
+      if: inputs.bundle-gstreamer == 'true'
+      shell: bash
+      run: |
+        platforms=(${{ inputs.platforms }})
+        if [[ ${#platforms[@]} -ne 1 ]]; then
+          echo "bundle-gstreamer needs exactly one platform in 'platforms'"
+          exit 1
+        fi
+        chmod +x score-tools/tools/fetch-gstreamer.sh
+        # RUNNER_TEMP is a Windows path on Windows, which create-app.sh would take for a relative one
+        args=(--platform "${platforms[0]}" --output "$REPO_ROOT/.gstreamer-runtime")
+        if [[ -n "${{ inputs.gstreamer-linux-tarball }}" ]]; then
+          args+=(--linux-tarball "${{ inputs.gstreamer-linux-tarball }}")
+        fi
+        score-tools/tools/fetch-gstreamer.sh "${args[@]}"
+        echo "GSTREAMER_ARG=--gstreamer \"$REPO_ROOT/.gstreamer-runtime\"" >> $GITHUB_ENV
+
     - name: Create custom app packages
       shell: bash
       run: |
@@ -400,6 +428,7 @@ runs:
         CMD="$CMD --app-icns $PWD/\"${{ inputs.app-icns }}\""
         CMD="$CMD --app-png $PWD/\"${{ inputs.app-png }}\""
         CMD="$CMD ${{ env.PLATFORM_ARGS }}"
+        CMD="$CMD ${GSTREAMER_ARG:-}"
 
         echo "Executing from: $(pwd)"
         echo "Command: $CMD"
